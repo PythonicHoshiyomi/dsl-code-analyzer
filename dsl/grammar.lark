@@ -1,0 +1,20 @@
+start: rule*
+rule: "rule" NAME ":" condition "->" ESCAPED_STRING
+condition: comparison | type_check
+comparison: NAME OP value
+type_check: NAME "has_type" NUMERIC_TYPE
+
+?value: ESCAPED_STRING -> string
+      | SIGNED_NUMBER  -> number
+      | "true"         -> true
+      | "false"        -> false
+
+OP: "==" | "!=" | ">=" | "<=" | ">" | "<" | "contains"
+NUMERIC_TYPE: "int" | "float"
+
+%import common.CNAME -> NAME
+%import common.ESCAPED_STRING
+%import common.SIGNED_NUMBER
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
